@@ -13,9 +13,10 @@ $routes->get('groupbuy/(:segment)',              'Front\GroupBuyController::deta
 $routes->post('groupbuy/(:segment)/apply',       'Front\GroupBuyController::apply/$1',  ['filter' => 'auth']);
 $routes->post('groupbuy/(:segment)/cancel',      'Front\GroupBuyController::cancel/$1', ['filter' => 'auth']);
 
-$routes->get('login',  'Front\AuthController::loginForm');
-$routes->post('login', 'Front\AuthController::login');
-$routes->get('logout', 'Front\AuthController::logout');
+$routes->get('login',        'Front\AuthController::loginForm');
+$routes->post('login',       'Front\AuthController::login');
+$routes->post('guest-login', 'Front\AuthController::guestLogin');
+$routes->get('logout',       'Front\AuthController::logout');
 
 // ===== Admin =====
 $routes->group('admin', ['filter' => 'admin'], function ($routes) {

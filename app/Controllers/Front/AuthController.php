@@ -36,6 +36,23 @@ class AuthController extends BaseController
         return redirect()->to('/groupbuy');
     }
 
+    public function guestLogin()
+    {
+        $role  = $this->request->getPost('role') ?? 'user';
+        $email = $role === 'admin' ? 'admin@demo.com' : 'user1@demo.com';
+
+        $user = (new UserModel())->findByEmail($email);
+
+        session()->set([
+            'user_id' => $user['id'],
+            'name'    => $user['name'],
+            'role'    => $user['role'],
+            'email'   => $user['email'],
+        ]);
+
+        return redirect()->to('/groupbuy');
+    }
+
     public function logout()
     {
         session()->destroy();
